@@ -1,3 +1,37 @@
+To perform Suspect List Curation for Skeletonema spp. Suspct list, following Script was implemented and can be re-used for other list of SMILES, or Suspect Lists. You can follow the jupyter notebook named SuspectList-Curation.ipynb.
+
+## Libraries 
+ The first step is to import all libraries. pubchempy is a package from PubChem Database, where we can access all entries within python API in an automated manner. pybatchclassyfire is used to annotate SMILES with a chemical class.
+```python
+import pandas as pd
+import pubchempy as pcp
+import numpy as np
+import os
+import glob
+import re
+from pybatchclassyfire import *
+import time
+import csv 
+import openpyxl
+import statistics
+import sys
+import json
+from pandas import json_normalize
+
+```
+A function called isNaN() is defined to check if any input (here called variable) is a string or not.
+```python
+def isNaN(string):
+    return string != string
+```
+Since the Suspect List curation highly relies on RDKit, we import different RDKit modules. RDKit is a python cheminformatics toolkit
+```python
+from rdkit import Chem
+from rdkit import DataStructs
+from rdkit.Chem import AllChem
+from rdkit.Chem import rdFMCS
+from rdkit.Chem import PandasTools
+```
 ### NAMES VS SMILES
 Read the Suspect list; remove entries with NO SMILES
 Check whether the names vs SMILES are correct or should I add new names; also check synonyms, iupac names, inchi, molecular weight, molecular formula, and CID for every check even the ones made later.
