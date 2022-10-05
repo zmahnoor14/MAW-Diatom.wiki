@@ -1,6 +1,6 @@
 To perform Suspect List Curation for Skeletonema spp. Suspct list, following Script was implemented and can be re-used for other list of SMILES, or Suspect Lists. You can follow the jupyter notebook named SuspectList-Curation.ipynb.
 
-## Libraries 
+## Dependencies and Input 
  The first step is to import all libraries. pubchempy is a package from PubChem Database, where we can access all entries within python API in an automated manner. pybatchclassyfire is used to annotate SMILES with a chemical class.
 ```python
 import pandas as pd
@@ -32,12 +32,22 @@ from rdkit.Chem import AllChem
 from rdkit.Chem import rdFMCS
 from rdkit.Chem import PandasTools
 ```
+Read the SuspectList.
+```python
+input_dir = "/opt/workdir/data"
+sl = pd.read_csv(input_dir + "/SuspectList.csv")
+```
+## Curation based on SMILES
+If SMILES are correct and we need to check every other column, whether it was correct or not, it is important that PubChem has that compound in its database.
+
 ### NAMES VS SMILES
-Read the Suspect list; remove entries with NO SMILES
-Check whether the names vs SMILES are correct or should I add new names; also check synonyms, iupac names, inchi, molecular weight, molecular formula, and CID for every check even the ones made later.
-Add this information into the original suspect list based on their index.
-Some SMILES are not correct or are isomeric and hence pubchempy cannot identify them. Use rdkit to convert isomeric to canonical smiles; some smiles still have wrong syntax hence we can check them at the end (save these). After conversion to non isomeric smiles, extract information for these smiles from pubchempy.
-Remove the entries for which PubChemPy still gave error or there was no compound at all.
+1. Read the Suspect list; 
+2. remove entries with NO SMILES
+3. Check whether the names vs SMILES are correct or should I add new names; 
+4. also check synonyms, iupac names, inchi, molecular weight, molecular formula, and CID for every check even the ones made later.
+5. Add this information into the original suspect list based on their index.
+6. Some SMILES are not correct or are isomeric and hence pubchempy cannot identify them. Use rdkit to convert isomeric to canonical smiles; some smiles still have wrong syntax hence we can check them at the end (save these). After conversion to non isomeric smiles, extract information for these smiles from pubchempy.
+7. Remove the entries for which PubChemPy still gave error or there was no compound at all.
 Add this point 5 information into the original suspect list based on their index.(also add a column for these non-isomeric smiles just for future reference) (also convert the list of synonyms as string)
 
 ### ADD STRUCTURAL INFORMATION AND WRONG INDEX SMILES
