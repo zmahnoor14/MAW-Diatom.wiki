@@ -1,15 +1,3 @@
-# Suspect List Curation
-## Curation of Suspect List
-### Libraries used:
-import pubchempy as pcp,
-import pandas as pd,
-import numpy as np,
-import time,
-from rdkit import Chem,
-import re,
-import wget,
-import urllib.parse.
-
 ### NAMES VS SMILES
 Read the Suspect list; remove entries with NO SMILES
 Check whether the names vs SMILES are correct or should I add new names; also check synonyms, iupac names, inchi, molecular weight, molecular formula, and CID for every check even the ones made later.
