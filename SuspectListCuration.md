@@ -1,4 +1,4 @@
-To perform Suspect List Curation for Skeletonema spp. Suspct list, following Script was implemented and can be re-used for other list of SMILES, or Suspect Lists. You can follow the jupyter notebook named SuspectList-Curation.ipynb.
+
 
 ## Dependencies and Input 
  The first step is to import all libraries. pubchempy is a package from PubChem Database, where we can access all entries within python API in an automated manner. pybatchclassyfire is used to annotate SMILES with a chemical class.
